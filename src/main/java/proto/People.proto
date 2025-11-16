@@ -1,0 +1,29 @@
+syntax="proto3";
+package model;
+message People{
+  int32 id=1;
+  string name=2;
+  double salary=3;
+  repeated Department departments=4;
+}
+message Department{
+  int32 id=1;
+  string name=2;
+  map<string,string> addressMap=5;
+  bool isActive=6;
+  bytes profilePicture=7;
+}
+message PeopleRequest{
+  int32 id=1;
+}
+message PeopleList{
+  repeated People people=1;
+}
+message empty{
+
+}
+service PeopleService{
+     rpc getPeople(PeopleRequest) returns (People);
+     rpc addPeople(People) returns (People);
+     rpc getAllPeople(empty) returns (PeopleList);
+  }
